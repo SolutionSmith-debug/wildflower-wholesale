@@ -1,0 +1,15 @@
+{% extends 'office/base.html' %}
+{% block title %}Invoice {{ bill.number }}{% endblock %}
+{% block content %}{{ m.back('/office/money', 'Money') }}{% set at = '/office/money/' ~ bill.id %}
+<h1 class="t1">{{ bill.company }}</h1><p class="sub">{% if bill.number %}Invoice {{ bill.number }}{% else %}Not in QuickBooks yet{% endif %}, dated {{ bill.issued_on | md }}</p>
+{% if bill.problem %}<p class="note late">{{ bill.problem }}</p><div class="stack">{{ m.press(at ~ '/try-again', 'Try again', csrf, 'wide') }}{% if bill.books_id and not bill.pay_link and can(actor, 'send') and bill.status == 'open' %}{{ m.press(at ~ '/send-anyway', 'Send it without a Pay button', csrf, 'plain wide') }}{% endif %}</div>{% endif %}
+<div class="grp pad lift gap"><span class="sub sm">{{ {'paid': 'Paid', 'void': 'Voided', 'open': 'Still owed', 'queued': 'Total'}[bill.status] }}</span><b class="big">{{ (bill.total_cents if bill.status in ['paid', 'void'] else bill.balance_cents) | money }}</b>{% if bill.status == 'open' %}<p class="sub {{ 'red' if bill.due_on < today | string }}">Due {{ bill.due_on | day }}</p>{% endif %}
+<div class="stack"><a class="btn wide" href="{{ at }}/invoice.pdf">{{ m.icon('files') }}Invoice PDF</a></div></div>
+{% if payments %}<h2 class="t2 sec">Payments</h2><div class="grp">{% for payment in payments %}<div class="row"><span class="main"><b>{{ payment.cents | money }}</b><span>{{ payment.method }}{% if payment.reference %} {{ payment.reference }}{% endif %}, {{ payment.paid_on | md }}</span></span>{% if payment.books_id %}<a class="btn sm" href="{{ at }}/receipt/{{ payment.id }}.pdf">Receipt</a>{% else %}<span class="chip wait">Recording</span>{% endif %}</div>{% endfor %}</div>{% endif %}
+{% if bill.status == 'open' and bill.books_id and can(actor, 'record_payment') %}<h2 class="t2 sec">Record a check or cash</h2><form class="grp pad fields" method="post" action="{{ at }}/payment">{{ m.csrf_field(csrf) }}<input type="hidden" name="entry_key" value="{{ entry_key }}">
+{{ m.field('Amount', 'amount', bill.balance_cents | plain, extra='inputmode="decimal" required') }}
+<label class="field"><span>Paid by</span><select name="method">{% for method in methods %}<option>{{ method }}</option>{% endfor %}</select></label>
+{{ m.field('Check number', 'reference', extra='maxlength="40"') }}{{ m.field('Date', 'paid_on', today, 'date', extra='required') }}
+<button class="btn go wide">Record payment</button><p class="sub sm">Card and bank payments made online show up by themselves.</p></form>{% endif %}
+<h2 class="t2 sec">What’s on it</h2>{{ m.order_lines(lines, bill.total_cents, bill.shipping_cents) }}<p class="foot"><a href="/office/orders/{{ bill.order_id }}">Open the order</a></p>
+{% if emails %}<h2 class="t2 sec">Emails</h2><div class="grp log">{% for email in emails %}<div class="row"><span class="main">{{ email.subject }}</span>{% if email.state == 'sent' %}<span class="when">{{ email.sent_at | when }}</span>{% elif email.state in ['held', 'failed'] %}<a class="btn sm" href="/office/emails/{{ email.id }}">Check</a>{% else %}<span class="when">Sending</span>{% endif %}</div>{% endfor %}</div>{% endif %}{% endblock %}

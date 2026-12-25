@@ -1,0 +1,7 @@
+{% extends 'office/base.html' %}{% from 'office/stores_nav.html' import nav %}
+{% block title %}Stores{% endblock %}
+{% block content %}{{ nav(view, m, actor, can) }}
+{% if stores | length > 8 %}<label class="field"><span>Find a store</span><input type="search" data-find></label>{% endif %}
+{% if stores %}<div class="grp gap">{% for store in stores %}<a class="row" data-name="{{ store.name | lower }}" href="/office/stores/{{ store.id }}"><span class="main"><b>{{ store.name }}</b><span>{{ store.price_list }}, {% if store.terms_days %}pays in {{ store.terms_days }} days{% else %}pays right away{% endif %}</span></span>
+{% if not store.active %}<span class="chip off">Paused</span>{% elif store.cert_year != year %}<span class="chip wait">Certificate due</span>{% elif not store.last_order %}<span class="chip off">New</span>{% elif store.trusted %}<span class="chip auto">Trusted</span>{% endif %}</a>{% endfor %}</div>
+{% else %}<p class="sub">No stores yet.</p>{% endif %}{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'office/base.html' %}
+{% block title %}Money{% endblock %}
+{% block content %}<div class="top"><h1 class="t1">Money</h1>{{ m.press('/office/money/check-now', 'Check for payments', csrf, 'sm') }}</div>{{ m.tabs2([('owed','Owed','/office/money'),('sales','Sales','/office/money/sales')], view) }}
+<div class="grp pad lift"><span class="sub sm">Owed to you</span><b class="big">{{ owed.total | money }}</b>
+{% if owed.total %}<svg class="age" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">{% set x = namespace(at=0) %}{% for key in ['fine', 'late', 'very_late'] %}{% set w = owed[key] / owed.total * 100 %}<rect class="{{ key }}" x="{{ x.at }}" width="{{ [w - 0.6, 0] | max }}" height="6"/>{% set x.at = x.at + w %}{% endfor %}</svg>
+<p class="legend"><span><i class="fine"></i>Not due yet</span><b>{{ owed.fine | money }}</b><span><i class="late"></i>1 to 14 days late</span><b>{{ owed.late | money }}</b><span><i class="very_late"></i>15 or more days late</span><b>{{ owed.very_late | money }}</b></p>{% endif %}</div>
+<h2 class="t2 sec">Open invoices</h2>
+{% if bills %}<div class="grp">{% for bill in bills %}<a class="row" href="/office/money/{{ bill.id }}"><span class="main"><b>{{ bill.company }}</b><span>{% if bill.status == 'queued' %}Going into QuickBooks{% elif bill.recording %}{{ bill.recording | money }} being recorded{% elif bill.days_late > 0 %}<em class="red">{{ bill.days_late }} day{{ '' if bill.days_late == 1 else 's' }} late</em>{% if bill.reminded_at %}, reminded {{ bill.reminded_at | when }}{% endif %}{% else %}Invoice {{ bill.number }}, due {{ bill.due_on | md }}{% endif %}</span></span><span class="amt">{{ bill.balance_cents | money }}</span></a>{% endfor %}</div><p class="foot">Got a check? Open its invoice and record it there.</p>
+{% else %}<p class="note ok">{{ m.icon('tick') }}Nobody owes you anything.</p>{% endif %}{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'store/base.html' %}
+{% block title %}Order {{ order.id }}{% endblock %}
+{% block store %}{{ m.back('/store/orders', 'My orders') }}
+{% set words = {'submitted': ('Thank you', 'We’ll look it over and confirm.'), 'approved': ('Approved', 'Delivery is ' ~ (order.deliver_on | day) ~ '.'), 'declined': ('We can’t fill this one', 'Please get in touch and we’ll sort it out.'), 'canceled': ('Canceled', 'This order won’t be filled.')}[order.status] %}
+{% if order.status == 'approved' and order.delivered_at %}{% set words = ('Delivered', 'Thank you for the order.') %}{% endif %}
+<div class="hd">{{ m.petals(steps, 62) }}<div><h1 class="t1">{{ words[0] }}</h1><p class="sub">{{ words[1] }}</p></div></div>
+{% if order.status in ['submitted', 'approved'] %}
+<ol class="grp steps">{% for name, at in [('Ordered', order.created_at), ('Approved', order.approved_at), ('Packed', order.packed_at), ('Delivered', order.delivered_at), ('Paid', order.paid_at)] %}
+<li><span class="tick {{ 'on' if steps[loop.index0] }}">{% if steps[loop.index0] %}{{ m.icon('tick') }}{% endif %}</span>{{ name }}<span>{% if steps[loop.index0] and at %}{{ at | when }}{% elif name == 'Delivered' %}{{ order.deliver_on | md }}{% elif name == 'Paid' and order.due_on %}Due {{ order.due_on | md }}{% endif %}</span></li>{% endfor %}</ol>{% endif %}
+{% if order.number and order.bill_status in ['open', 'paid'] %}<div class="grp pad gap"><div class="spread mid"><span><span class="sub sm">Invoice {{ order.number }}{% if order.bill_status == 'open' %}, due {{ order.due_on | md }}{% else %}, paid{% endif %}</span><b class="big">{{ (order.balance_cents if order.bill_status == 'open' else total) | money }}</b></span>
+<a class="btn" href="/store/invoices/{{ order.invoice_id }}.pdf">{{ m.icon('files') }}PDF</a></div>
+{% if order.bill_status == 'open' and order.pay_link %}<a class="btn go wide gap" href="{{ order.pay_link }}">Pay {{ order.balance_cents | money }}</a><p class="sub sm middle">By bank or card, on QuickBooks’ secure page. If you’ve just paid, this updates within a few minutes.</p>{% endif %}
+{% for payment in payments if payment.books_id %}<p class="spread pay"><span>Paid {{ payment.paid_on | md }}, {{ payment.cents | money }}</span><a href="/store/receipts/{{ payment.id }}.pdf">Receipt</a></p>{% endfor %}</div>{% endif %}
+<h2 class="t2 sec">What you ordered</h2>{{ m.order_lines(lines, total, order.shipping_cents) }}
+<p class="foot">To {{ order.location }}, {{ order.address }}.{% if order.po_number %} PO {{ order.po_number }}.{% endif %}{% if order.note %} Note: {{ order.note }}{% endif %}</p>
+<div class="stack"><a class="btn wide" href="/store/again/{{ order.id }}">Order it again</a>
+{% if order.status == 'submitted' %}{{ m.sure('Cancel this order', 'You can place a new one any time.', '/store/orders/' ~ order.id ~ '/cancel', 'Yes, cancel it', csrf) }}{% endif %}</div>{% endblock %}

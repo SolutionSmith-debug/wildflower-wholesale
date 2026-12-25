@@ -1,0 +1,9 @@
+{% extends 'store/base.html' %}
+{% block title %}My orders{% endblock %}
+{% block store %}<h1 class="t1">My orders</h1>
+{% if orders %}<div class="grp gap">{% for order in orders %}<div class="row">{{ m.petals(progress(order), 40) }}
+<a class="main" href="/store/orders/{{ order.id }}"><b>{{ order.deliver_on | md }}, {{ order.cents | short }}</b><span>{{ order.cases }} case{{ '' if order.cases == 1 else 's' }} to {{ order.location }}</span>
+{% if order.bill_status == 'open' and order.due_on < today %}<span class="red">Payment was due {{ order.due_on | md }}</span>{% elif order.bill_status == 'open' %}<span>Payment due {{ order.due_on | md }}</span>{% endif %}</a>
+{% if order.status in ['approved', 'submitted', 'canceled'] %}<a class="btn sm" href="/store/again/{{ order.id }}">Again</a>{% else %}{{ m.order_chip(order) }}{% endif %}</div>{% endfor %}</div>
+<p class="foot">Each petal is a step: ordered, approved, packed, delivered, paid.</p>
+{% else %}<p class="sub">Nothing yet. <a href="/store">Place your first order</a>.</p>{% endif %}{% endblock %}

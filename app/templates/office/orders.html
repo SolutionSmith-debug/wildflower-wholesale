@@ -1,0 +1,6 @@
+{% extends 'office/base.html' %}{% from 'office/orders_nav.html' import nav %}
+{% block title %}Orders{% endblock %}
+{% block content %}{{ nav(view, m) }}
+{% if orders %}<div class="grp">{% for order in orders %}<a class="row" href="/office/orders/{{ order.id }}">{{ m.petals(progress(order), 40) }}<span class="main"><b>{{ order.company }}</b><span>{{ order.deliver_on | md }}, {{ order.location }}</span></span><span class="amt">{{ order.cents | short }}<small>{{ m.order_chip(order) }}</small></span></a>{% endfor %}</div>
+{% else %}<p class="sub">No open orders.</p>{% endif %}
+<p class="foot">Each petal is a step: ordered, approved, packed, delivered, paid. {% if show == 'open' %}<a href="?show=all">Show finished orders too</a>{% else %}<a href="?show=open">Show open orders only</a>{% endif %}</p>{% endblock %}

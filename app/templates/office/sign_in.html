@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Office sign in{% endblock %}{% block manifest %}office{% endblock %}{% block body %}door{% endblock %}
+{% block content %}<div class="card">{{ m.petals('all', 72) }}<h1 class="t1">Office</h1><p class="sub">Sign in with your face, fingerprint or device PIN.</p><button class="btn go wide" type="button" data-passkey="/office/passkey">Sign in</button><p class="note late" data-passkey-problem role="alert" hidden></p><p class="sub sm">New phone? Ask for a new sign-in link.</p></div>{% endblock %}

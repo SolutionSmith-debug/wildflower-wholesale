@@ -1,0 +1,9 @@
+#!/bin/sh
+# Everything that has to pass before a push.
+set -e
+cd "$(dirname "$0")/.."
+ruff format --check app tests scripts
+ruff check app tests scripts
+mypy
+pytest
+python scripts/leak_scan.py

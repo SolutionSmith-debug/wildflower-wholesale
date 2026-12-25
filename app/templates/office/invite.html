@@ -1,0 +1,3 @@
+{% extends 'office/base.html' %}
+{% block title %}Sign-in link{% endblock %}
+{% block content %}{{ m.back('/office/settings/team', 'Team') }}<h1 class="t1">Their sign-in link</h1><p class="sub">Send it to them yourself. It works once, and it won’t be shown again.</p><div class="grp pad gap fields"><label class="field"><span>Link</span><input readonly value="{{ link }}" data-copy-from></label><button class="btn go wide" type="button" data-copy>Copy link</button></div>{% endblock %}

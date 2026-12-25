@@ -1,0 +1,10 @@
+{% extends 'office/base.html' %}{% import 'order_fields.html' as f with context %}
+{% block title %}{{ 'Change' if order_id else 'Enter' }} an order{% endblock %}
+{% block content %}{% if order_id %}{{ m.back('/office/orders/' ~ order_id, 'Order') }}{% else %}{{ m.back('/office/orders/new', 'Pick another store') }}{% endif %}
+<h1 class="t1">{{ company.name }}</h1><p class="sub">{{ company.price_list }} prices</p>
+{% if sizes and locations %}
+<form method="post" action="{% if order_id %}/office/orders/{{ order_id }}/change{% else %}/office/orders/new{% endif %}" data-order>{{ m.csrf_field(csrf) }}<input type="hidden" name="store" value="{{ company.id }}"><input type="hidden" name="submit_key" value="{{ typed.submit_key }}">
+{{ f.products(sizes, first_size, cart) }}<h2 class="t2 sec">Delivery</h2>{{ f.delivery(days, locations, typed, typed.deliver_on) }}
+<div class="grp pad gap fields">{{ m.field('Shipping charge', 'shipping', typed.shipping or '', hint='Leave empty if you’re delivering it.', extra='inputmode="decimal"') }}</div>
+<div class="bar"><p class="sum"><b data-total aria-live="polite">0 cases</b></p><button class="btn go wide" data-min="1">{{ 'Save changes' if order_id else 'Enter order' }}</button></div></form>
+{% else %}<p class="note wait">This store needs a price list with prices and a delivery location first. <a href="/office/stores/{{ company.id }}">Open the store</a></p>{% endif %}{% endblock %}

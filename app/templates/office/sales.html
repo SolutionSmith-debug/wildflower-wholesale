@@ -1,0 +1,10 @@
+{% extends 'office/base.html' %}
+{% block title %}Sales{% endblock %}
+{% block content %}<div class="top"><h1 class="t1">Money</h1></div>{{ m.tabs2([('owed','Owed','/office/money'),('sales','Sales','/office/money/sales')], view) }}
+{% set most = [months | map(attribute=1) | max, 1] | max %}{% set names = ['January','February','March','April','May','June','July','August','September','October','November','December'] %}
+<div class="grp pad lift"><span class="sub sm">Invoiced so far in {{ names[today.month - 1] }}</span><b class="big">{{ months[-1][1] | money }}</b>
+<svg class="months" viewBox="0 0 312 96" role="img" aria-label="Sales by month. The table below has the numbers.">{% for month, cents in months %}{% set h = [(cents / most * 74) | round(1), 1] | max %}<rect class="{{ 'now' if loop.last }}" x="{{ loop.index0 * 26 + 3 }}" y="{{ 78 - h }}" width="20" height="{{ h }}" rx="3"/><text x="{{ loop.index0 * 26 + 13 }}" y="93" text-anchor="middle">{{ names[month[5:] | int - 1][0] }}</text>{% endfor %}</svg>
+<details><summary>Every month</summary><table>{% for month, cents in months | reverse %}<tr><td>{{ names[month[5:] | int - 1] }} {{ month[:4] }}</td><td>{{ cents | money }}</td></tr>{% endfor %}</table></details></div>
+<h2 class="t2 sec">What sells <span class="sub sm">Cases, last 90 days</span></h2>
+{% if sellers %}<div class="grp pad">{% for name, cases in sellers %}<div class="brow"><span>{{ name }}</span><svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><rect width="{{ (cases / sellers[0][1] * 100) | round(1) }}" height="14" rx="2"/></svg><b>{{ cases }}</b></div>{% endfor %}</div>{% else %}<p class="sub">No sales yet.</p>{% endif %}
+{% if quiet %}<h2 class="t2 sec">Gone quiet</h2><div class="grp">{% for store in quiet %}<div class="row"><span class="main"><b>{{ store.name }}</b><span>Usually orders every {{ store.usual_days }} days. Last order was {{ store.since_days }} days ago.</span></span><a class="btn" href="/office/stores/{{ store.id }}#note">Write</a></div>{% endfor %}</div>{% endif %}{% endblock %}

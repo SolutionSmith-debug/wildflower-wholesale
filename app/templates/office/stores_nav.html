@@ -1,0 +1,2 @@
+{% macro nav(view, m, actor, can) %}<div class="top"><h1 class="t1">Stores</h1>{% if can(actor, 'manage') %}<a class="btn sm" href="/office/stores/new">{{ m.icon('plus') }}Add a store</a>{% endif %}</div>
+{% if can(actor, 'manage') %}{{ m.tabs2([('stores','Stores','/office/stores'),('prices','Prices','/office/prices'),('flavors','Flavors','/office/flavors'),('files','Files','/office/resources')], view) }}{% endif %}{% endmacro %}

@@ -1,0 +1,12 @@
+{% extends 'store/base.html' %}{% import 'order_fields.html' as f with context %}
+{% block title %}Order{% endblock %}
+{% block store %}
+{% if last %}<div class="grp pad lift spread mid"><span class="main"><b>Your last order</b><span>{{ last.cases }} case{{ '' if last.cases == 1 else 's' }} on {{ last.created_at | on }}, {{ last.cents | short }}</span></span><a class="btn" href="/store/again/{{ last.id }}">Order it again</a></div>{% endif %}
+{% if sizes %}
+<form method="post" action="/store/orders" data-order>{{ m.csrf_field(csrf) }}<input type="hidden" name="submit_key" value="{{ typed.submit_key }}">
+{{ f.products(sizes, first_size, cart) }}
+<h2 class="t2 sec">Delivery</h2>{{ f.delivery(days, locations, typed) }}
+<div class="bar"><p class="sum"><b data-total aria-live="polite">0 cases</b><span class="sub sm">The smallest order is {{ min_cases }} case{{ '' if min_cases == 1 else 's' }}.</span></p>
+<button class="btn go wide" data-min="{{ min_cases }}">Send order</button></div></form>
+{% else %}<p class="note wait">Your prices aren’t set up yet. Please get in touch.</p>{% endif %}
+{% endblock %}

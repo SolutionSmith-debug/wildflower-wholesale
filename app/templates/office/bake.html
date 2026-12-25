@@ -1,0 +1,9 @@
+{% extends 'office/base.html' %}{% from 'office/orders_nav.html' import nav, day_pick %}
+{% block title %}Bake list{% endblock %}
+{% block content %}{{ nav(view, m) }}{{ day_pick(days, day, '/office/orders/bake') }}
+<h2 class="t2">For {{ day | day }}</h2>
+{% if lists.approved %}{% set most = lists.approved[0][1] %}<div class="grp pad gap">{% for name, ounces in lists.approved %}<div class="brow"><span>{{ name }}</span><svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><rect width="{{ (ounces / most * 100) | round(1) }}" height="14" rx="2"/></svg><b>{{ ounces | lb }}</b></div>{% endfor %}
+<div class="brow whole"><b>All of it</b><span></span><b>{{ lists.approved | sum(attribute=1) | lb }}</b></div></div>
+{% else %}<p class="sub">Nothing approved for this day yet.</p>{% endif %}
+{% if lists.submitted %}<h2 class="t2 sec">Not approved yet</h2><div class="grp pad ghost">{% for name, ounces in lists.submitted %}<div class="brow"><span>{{ name }}</span><span></span><b>{{ ounces | lb }}</b></div>{% endfor %}</div>{% endif %}
+{% if pack %}<h2 class="t2 sec">Cases to pack</h2>{% for size, items in pack | groupby('size') %}<div class="grp gap"><div class="row head"><span class="main"><b>{{ size }}</b></span><span class="amt">{{ items | sum(attribute='cases') }}</span></div>{% for item in items %}<div class="row"><span class="main">{{ item.flavor }}</span><span class="amt">{{ item.cases }}</span></div>{% endfor %}</div>{% endfor %}{% endif %}{% endblock %}

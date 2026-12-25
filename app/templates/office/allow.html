@@ -1,0 +1,5 @@
+{% extends 'office/base.html' %}
+{% block title %}Allow an assistant{% endblock %}
+{% block content %}<h1 class="t1">Let {{ client }} connect?</h1><p class="sub">The answer goes back to {{ host }}. Say no if you didn’t just start this yourself.</p>
+<ul class="grp did gap"><li>{{ m.icon('tick') }}It can look up stores, orders, prices, invoices and sales.</li><li>{{ m.icon('tick') }}It can prepare orders and emails that wait for you.</li><li>{{ m.icon('note') }}It can’t approve, send, delete or record payments.</li></ul>
+<form class="stack" method="post" action="/office/assistant/allow">{{ m.csrf_field(csrf) }}<input type="hidden" name="request" value="{{ token }}"><button class="btn go wide" name="answer" value="yes">Allow</button><button class="btn plain wide" name="answer" value="no">No</button></form>{% endblock %}

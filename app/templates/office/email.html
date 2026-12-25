@@ -1,0 +1,6 @@
+{% extends 'office/base.html' %}
+{% block title %}Email{% endblock %}
+{% block content %}{{ m.back('/office', 'Today') }}<h1 class="t1">{{ email.subject }}</h1><p class="sub">To {{ to | join(', ') or email.company or 'nobody yet' }}{% if email.written_by not in ['portal', actor.name] %}. Written by {{ email.written_by }}{% endif %}</p>
+{% if email.error %}<p class="note late">{{ email.error }}</p>{% endif %}
+<div class="grp pad letter gap">{{ email.text }}</div>
+{% if email.state in ['held', 'failed'] %}<div class="stack">{% if can(actor, 'send') %}{{ m.press('/office/emails/' ~ email.id ~ '/send', 'Send it', csrf, 'go wide') }}{% else %}<p class="note wait">Only the owner can send this.</p>{% endif %}{{ m.sure('Don’t send it', 'It won’t be sent.', '/office/emails/' ~ email.id ~ '/drop', 'Yes, drop it', csrf) }}</div>{% endif %}{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'office/base.html' %}
+{% block title %}Today{% endblock %}
+{% block content %}<div class="hd">{{ m.petals('all', 58) }}<div class="main"><h1 class="t1">{{ greeting }}</h1><p class="sub">{{ today | day }}</p></div>
+{% if can(actor, 'manage') %}<a class="round" href="/office/settings" aria-label="Settings">{{ m.icon('gear') }}</a>{% endif %}</div>
+<h2 class="t2 sec">{% if can(actor, 'approve') %}Needs you{% else %}Waiting on the owner{% endif %}{% if needs %} <span class="count">{{ needs | length }}</span>{% endif %}</h2>
+{% if needs %}<div class="grp lift">{% for need in needs %}<div class="row"><span class="main"><b>{{ need.title }}</b><span>{{ need.detail }}</span></span><a class="btn" href="{{ need.link }}" aria-label="{{ need.button }} {{ need.title }}">{{ need.button }}</a></div>{% endfor %}</div>
+{% else %}<p class="note ok">{{ m.icon('tick') }}Nothing is waiting.</p>{% endif %}
+<div class="tiles"><a class="tile" href="/office/orders/bake?day={{ day }}"><small>To bake for {{ day | md }}</small><strong>{{ ounces | lb }}</strong></a>
+<a class="tile" href="/office/orders/deliver?day={{ day }}"><small>Stops that day</small><strong>{{ stops }}</strong></a></div>
+<div class="stack"><a class="btn wide" href="/office/orders/new">{{ m.icon('plus') }}Enter an order</a></div>
+{% if handled %}<h2 class="t2 sec">Handled for you</h2><div class="grp log">{% for item in handled %}<div class="row"><span class="dot">{{ m.icon('tick') }}</span><span class="main">{{ item.summary }}</span><span class="when">{{ item.at | when }}</span></div>{% endfor %}</div>{% endif %}
+<div class="foot spread mid"><span>{{ actor.name }}</span>{{ m.press('/office/sign-out', 'Sign out', csrf, 'plain sm') }}</div>{% endblock %}

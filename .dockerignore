@@ -1,0 +1,11 @@
+.git
+.venv
+.env
+.env.*
+.private-terms
+data
+private
+backups
+tests
+**/__pycache__
+*.db

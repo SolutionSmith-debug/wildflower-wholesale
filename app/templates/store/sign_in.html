@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Sign in{% endblock %}{% block body %}door{% endblock %}
+{% block content %}<form class="card" method="post" action="/store/sign-in">
+{% if has_logo %}<img class="logo tall" src="/brand/logo" alt="{{ business.business_name }}">{% else %}{{ m.petals('all', 72) }}{% endif %}
+<h1 class="t1">Wholesale orders</h1><p class="sub">Type your email and we’ll send you a link. There’s no password.</p>
+<input type="hidden" name="next" value="{{ next }}">
+{{ m.field('Email', 'email', kind='email', extra='required autocomplete="email" autofocus') }}
+<button class="btn go wide">Email me a link</button></form>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'office/base.html' %}{% from 'office/stores_nav.html' import nav %}
+{% block title %}Files{% endblock %}
+{% block content %}{{ nav(view, m, actor, can) }}<p class="sub">Every signed-in store can open these.</p>
+{% if files %}<div class="grp gap">{% for file in files %}<div class="row"><span class="main"><b>{{ file.title }}</b><span>{{ file.filename }}</span></span>{{ m.press('/office/resources/' ~ file.id ~ '/remove', 'Remove', csrf, 'plain sm') }}</div>{% endfor %}</div>{% endif %}
+<h2 class="t2 sec">Share a file</h2><form class="grp pad fields" method="post" action="/office/resources" enctype="multipart/form-data">{{ m.csrf_field(csrf) }}{{ m.field('Title', 'title', extra='required maxlength="120"') }}<label class="field"><span>PDF, JPG or PNG</span><input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png" required></label><button class="btn go wide">Share with stores</button></form>{% endblock %}

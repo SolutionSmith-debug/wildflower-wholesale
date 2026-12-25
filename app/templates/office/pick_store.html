@@ -1,0 +1,6 @@
+{% extends 'office/base.html' %}
+{% block title %}Enter an order{% endblock %}
+{% block content %}{{ m.back('/office/orders', 'Orders') }}<h1 class="t1">Which store is it for?</h1>
+<label class="field gap"><span>Find a store</span><input type="search" data-find></label>
+<div class="grp gap">{% for store in stores %}<a class="row" data-name="{{ store.name | lower }}" href="/office/orders/new?store={{ store.id }}"><span class="main"><b>{{ store.name }}</b><span>{{ store.price_list }}</span></span>{{ m.icon('next') }}</a>{% endfor %}</div>
+{% if can(actor, 'manage') %}<div class="stack"><a class="btn wide" href="/office/stores/new">{{ m.icon('plus') }}Add a store</a></div>{% endif %}{% endblock %}

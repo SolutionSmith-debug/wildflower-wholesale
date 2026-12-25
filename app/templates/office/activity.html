@@ -1,0 +1,3 @@
+{% extends 'office/base.html' %}{% from 'office/settings_nav.html' import nav %}
+{% block title %}Activity{% endblock %}
+{% block content %}{{ nav(view, m) }}<p class="sub">Everything anyone did. It can’t be changed or erased.</p><div class="grp log gap">{% for item in log %}<div class="row"><span class="main">{{ item.summary }}<span>{{ item.actor }}</span></span><span class="when">{{ item.at | when }}</span></div>{% endfor %}</div>{% if log | length == 60 %}<div class="stack"><a class="btn wide" href="?before={{ log[-1].id }}">Older</a></div>{% endif %}{% endblock %}

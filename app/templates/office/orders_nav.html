@@ -1,0 +1,3 @@
+{% macro nav(view, m) %}<div class="top"><h1 class="t1">Orders</h1><a class="btn sm" href="/office/orders/new">{{ m.icon('plus') }}Enter an order</a></div>
+{{ m.tabs2([('list','Orders','/office/orders'),('bake','Bake list','/office/orders/bake'),('deliver','Deliveries','/office/orders/deliver')], view) }}{% endmacro %}
+{% macro day_pick(days, day, base) %}{% if days | length > 1 %}<nav class="days" aria-label="Delivery day">{% for option in days %}<a class="chip {{ 'ask' if option == day else 'off' }}" {% if option == day %}aria-current="page"{% endif %} href="{{ base }}?day={{ option }}">{{ option | md }}</a>{% endfor %}</nav>{% endif %}{% endmacro %}

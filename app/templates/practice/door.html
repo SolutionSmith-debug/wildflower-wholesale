@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Practice{% endblock %}{% block body %}door{% endblock %}
+{% block content %}<div class="card">{{ m.petals('all', 72) }}<h1 class="t1">Who are you today?</h1><p class="sub">Everything here is made up. Nothing is sent or charged.</p>
+<div class="stack">{% for user in users %}<form method="post" action="/practice/enter/office/{{ user.id }}"><button class="btn {{ 'go' if loop.first }} wide">{{ user.name }}, {{ user.role }}</button></form>{% endfor %}
+{% for contact in contacts %}<form method="post" action="/practice/enter/store/{{ contact.id }}"><button class="btn wide">{{ contact.name }}, {{ contact.company }}</button></form>{% endfor %}</div></div>{% endblock %}

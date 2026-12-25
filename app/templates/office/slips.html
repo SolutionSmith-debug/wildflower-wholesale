@@ -1,0 +1,7 @@
+{% extends 'office/base.html' %}
+{% block title %}Packing slips{% endblock %}{% block body %}office slips{% endblock %}
+{% block content %}<div class="noprint">{{ m.back('/office/orders/deliver?day=' ~ day, 'Deliveries') }}<h1 class="t1">Packing slips</h1><p class="sub">{{ day | day }}. One page for each stop.</p>{% if slips %}<div class="stack"><button class="btn go wide" type="button" data-print>Print</button></div>{% endif %}</div>
+{% for slip in slips %}<article class="slip grp pad gap"><div class="spread"><div>{% if has_logo %}<img class="logo" src="/brand/logo" alt="">{% endif %}<h2 class="t1">{{ slip.order.company }}</h2><p>{{ slip.order.location }}<br>{{ slip.order.address }}</p>{% if slip.order.delivery_note %}<p><b>{{ slip.order.delivery_note }}</b></p>{% endif %}</div><div class="qr">{{ slip.code.svg_inline(scale=3) | safe }}<small>Scan to order again</small></div></div>
+<p class="sub">Order {{ slip.order.id }}{% if slip.order.po_number %}, PO {{ slip.order.po_number }}{% endif %}. {{ day | day }}.</p>
+<table><thead><tr><th>Item</th><th>Cases</th></tr></thead><tbody>{% for line in slip.lines %}<tr><td>{{ line.flavor }}, {{ line.size }}{% if line.batch %} ({{ line.batch }}){% endif %}</td><td>{{ line.cases }}</td></tr>{% endfor %}</tbody></table>
+{% if slip.order.note %}<p>Note: {{ slip.order.note }}</p>{% endif %}</article>{% else %}<p class="sub">No approved orders for this day.</p>{% endfor %}{% endblock %}

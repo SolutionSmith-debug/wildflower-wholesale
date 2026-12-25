@@ -1,0 +1,12 @@
+services:
+  portal:
+    build: .
+    env_file: .env
+    environment:
+      WF_DATA_DIR: /data
+    volumes: ["portal-data:/data"]
+    # Only this computer can reach it. Put an HTTPS tunnel or proxy in front.
+    ports: ["127.0.0.1:8000:8000"]
+    restart: unless-stopped
+volumes:
+  portal-data:

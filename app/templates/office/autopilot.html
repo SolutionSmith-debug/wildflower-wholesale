@@ -1,0 +1,5 @@
+{% extends 'office/base.html' %}{% from 'office/settings_nav.html' import nav %}
+{% block title %}Autopilot{% endblock %}
+{% block content %}{{ nav(view, m) }}<p class="sub">What runs by itself, and what asks you first.</p>
+<form method="post" action="/office/settings/autopilot">{{ m.csrf_field(csrf) }}<div class="grp gap">{% for step, spec in steps.items() %}<label class="row"><span class="main"><b>{{ spec[0] }}</b><span>{{ spec[1] }}</span></span><select class="mode" name="{{ step }}">{% for value, words in [('auto','Automatic'),('ask','Ask me first'),('off','Off')] %}<option value="{{ value }}" {% if business['auto_' ~ step] == value %}selected{% endif %}>{{ words }}</option>{% endfor %}</select></label>{% endfor %}
+<div class="row"><span class="main"><b>Anything the assistant writes</b><span>It can never send, approve or delete</span></span><span class="chip ask">Always asks you</span></div></div><div class="stack"><button class="btn go wide">Save</button></div></form><p class="foot">Everything that runs by itself shows up under Handled for you.</p>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'store/base.html' %}
+{% block title %}Resources{% endblock %}
+{% block store %}<h1 class="t1">For your shelves</h1>
+{% if files %}<div class="grp gap">{% for file in files %}<a class="row" href="/store/resources/{{ file.id }}"><span class="main"><b>{{ file.title }}</b><span>{{ file.filename.rsplit('.', 1)[-1] | upper }}</span></span>{{ m.icon('next') }}</a>{% endfor %}</div>
+{% else %}<p class="sub">Flyers, photos and ingredient sheets will show up here.</p>{% endif %}{% endblock %}

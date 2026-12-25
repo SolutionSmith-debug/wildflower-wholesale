@@ -1,0 +1,7 @@
+name,price_list,terms_days,contact,email,location,address,delivery_note,method,trusted,limit,cert_number,cert_year,billing_address
+Marigold Market,Shops,14,Robin,robin@marigold.example,Main shop,"12 Sample Street, Sampletown",Side door before 10,hand,yes,300.00,TEST-001,this,
+Marigold Market,,,,,Beach shop,"90 Practice Avenue, Sampletown",,hand,,,,,
+Foxglove Hotel,Cafés,30,Jordan,jordan@foxglove.example,Kitchen,"3 Madeup Lane, Sampletown",Loading dock,hand,yes,500.00,TEST-002,this,
+Poppy Lane Deli,Shops,14,Casey,casey@poppylane.example,Deli,"44 Pretend Road, Sampletown",,hand,,,TEST-003,this,
+Bluebell Café,Cafés,0,Morgan,morgan@bluebell.example,Café,"8 Imaginary Court, Sampletown",,hand,,,TEST-004,last,
+Sunflower Pantry,Shops,14,Riley,riley@sunflower.example,Shop,"71 Fictional Way, Faraway",,ship,,,TEST-005,this,

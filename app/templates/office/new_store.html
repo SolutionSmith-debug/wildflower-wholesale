@@ -1,0 +1,8 @@
+{% extends 'office/base.html' %}
+{% block title %}Add a store{% endblock %}
+{% block content %}{{ m.back('/office/stores', 'Stores') }}<h1 class="t1">Add a store</h1>
+<form class="grp pad gap fields" method="post" action="/office/stores/new">{{ m.csrf_field(csrf) }}
+{{ m.field('Store name', 'name', extra='required maxlength="100"') }}{{ m.field('Buyer’s name', 'contact', extra='required maxlength="80"') }}{{ m.field('Buyer’s email', 'email', kind='email', hint='They sign in with it, and invoices go there.', extra='required') }}{{ m.area('Delivery address', 'address', rows=2) }}
+<label class="field"><span>Prices</span><select name="price_list">{% for list in lists %}<option value="{{ list.id }}">{{ list.name }}</option>{% endfor %}</select></label>
+{{ m.field('Days to pay', 'terms', terms, 'number', hint='0 means right away.', extra='min="0" max="120" required') }}
+<button class="btn go wide">Add store</button><p class="sub sm">Nothing is emailed to them yet.</p></form>{% endblock %}

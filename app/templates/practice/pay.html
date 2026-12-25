@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Practice payment{% endblock %}{% block body %}door{% endblock %}
+{% block content %}<div class="card"><p class="note wait">This stands in for QuickBooks’ payment page. No money moves.</p>
+<p class="sub">Invoice {{ bill.number }} for {{ bill.company }}</p><b class="big">{{ bill.balance_cents | money }}</b>
+{% if bill.balance_cents > 0 %}<div class="stack"><form method="post" action="/practice/pay/{{ bill.books_id }}?method=Card"><button class="btn go wide">Pretend to pay by card</button></form>
+<form method="post" action="/practice/pay/{{ bill.books_id }}?method=Bank+transfer"><button class="btn wide">Pretend to pay by bank</button></form></div>{% else %}<p class="note ok">Already paid.</p>{% endif %}</div>{% endblock %}

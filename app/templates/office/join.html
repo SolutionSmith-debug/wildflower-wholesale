@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Set up sign-in{% endblock %}{% block manifest %}office{% endblock %}{% block body %}door{% endblock %}
+{% block content %}<div class="card">{{ m.petals('all', 72) }}{% if user %}<h1 class="t1">Hi, {{ user.name }}</h1><p class="sub">Next time you’ll sign in with your face, fingerprint or device PIN. There’s no password.</p><button class="btn go wide" type="button" data-passkey="/office/join/{{ token }}" data-new>Set up this device</button><p class="note late" data-passkey-problem role="alert" hidden></p>{% else %}<h1 class="t1">This link has expired</h1><p class="sub">Ask for a new one.</p>{% endif %}</div>{% endblock %}

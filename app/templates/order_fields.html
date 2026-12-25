@@ -1,0 +1,31 @@
+{% import 'macros.html' as m %}
+{# Shared by the store and the office. Totals shown here are a guide; the server works out the real ones. #}
+{% macro products(sizes, first_size, cart) %}
+{% if sizes | length > 1 %}<div class="seg" role="group" aria-label="Size" data-sizes>
+{% for size, offers in sizes %}<button type="button" data-size="{{ loop.index }}" aria-pressed="{{ 'true' if size == first_size else 'false' }}">{{ size }}<span class="pin" hidden></span></button>{% endfor %}</div>{% endif %}
+{% for size, offers in sizes %}
+<section data-panel="{{ loop.index }}"><h2 class="t2 sec">{{ size }}</h2>
+<p class="sub under">{{ offers[0].cents | short }} for {% if offers[0].units_per_case == 1 %}one{% else %}a case of {{ offers[0].units_per_case }}{% endif %}</p>
+<div class="grp">
+{% for offer in offers %}<div class="row product">
+{% if offer.photo %}<img class="th" src="/brand/photo/{{ offer.flavor_id }}" alt="" width="46" height="46" loading="lazy">{% else %}<span class="th">{{ m.petals('all', 28) }}</span>{% endif %}
+<label class="main" for="p{{ offer.product_id }}"><b>{{ offer.flavor }}</b>{% if offer.batch_id %}<span>{{ offer.batch_label }}, ready {{ offer.ready_on | md }}{% if offer.ounces_left is not none %}. {{ offer.ounces_left | lb }} left{% endif %}</span>{% endif %}</label>
+<span class="step"><button type="button" data-by="-1" aria-label="One less {{ offer.flavor }}">−</button>
+<input id="p{{ offer.product_id }}" name="p{{ offer.product_id }}" type="number" inputmode="numeric" min="0" max="500" value="{{ cart.get(offer.product_id, 0) }}" data-cents="{{ offer.cents }}" aria-label="Cases of {{ offer.flavor }}, {{ size }}">
+<button type="button" data-by="1" aria-label="One more {{ offer.flavor }}">+</button></span></div>
+{% endfor %}</div></section>
+{% endfor %}
+{% endmacro %}
+
+{% macro delivery(days, locations, typed, late_day='') %}
+<div class="grp pad fields">
+<label class="field"><span>Delivery</span><select name="deliver_on">
+{% if late_day and late_day not in days | map(attribute='day') | map('string') | list %}<option value="{{ late_day }}" selected>{{ late_day | day }}</option>{% endif %}
+{% for option in days %}<option value="{{ option.day }}" {% if typed.deliver_on == option.day | string %}selected{% endif %}>{{ option.day | day }}</option>{% endfor %}</select>{% if days %}<small>For {{ days[0].day | md }}, order by {{ days[0].order_by | md }}.</small>{% endif %}</label>
+{% if locations | length == 1 %}<input type="hidden" name="location" value="{{ locations[0].id }}"><p class="sub">To {{ locations[0].name }}, {{ locations[0].address }}</p>
+{% else %}<label class="field"><span>Where to</span><select name="location" required><option value="">Pick a location</option>
+{% for place in locations %}<option value="{{ place.id }}" {% if typed.location == place.id | string %}selected{% endif %}>{{ place.name }}, {{ place.address }}</option>{% endfor %}</select></label>{% endif %}
+<details {% if typed.po_number or typed.note %}open{% endif %}><summary>Add a PO number or note</summary>
+{{ m.field('PO number', 'po_number', typed.po_number or '', extra='maxlength="60"') }}
+{{ m.area('Note', 'note', typed.note or '', rows=2) }}</details></div>
+{% endmacro %}

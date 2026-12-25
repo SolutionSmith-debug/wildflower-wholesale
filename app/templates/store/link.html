@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Sign in{% endblock %}{% block body %}door{% endblock %}
+{% block content %}<form class="card" method="post" action="/store/link/{{ token }}">
+{% if has_logo %}<img class="logo tall" src="/brand/logo" alt="{{ business.business_name }}">{% else %}{{ m.petals('all', 72) }}{% endif %}
+<h1 class="t1">You’re almost in</h1><button class="btn go wide">Sign in</button></form>{% endblock %}

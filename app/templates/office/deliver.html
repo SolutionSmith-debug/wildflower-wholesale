@@ -1,0 +1,17 @@
+{% extends 'office/base.html' %}{% from 'office/orders_nav.html' import nav, day_pick %}
+{% block title %}Deliveries{% endblock %}
+{% macro stop_row(stop, step, words) %}
+<form class="row" method="post" action="/office/orders/{{ stop.id }}/mark">{{ m.csrf_field(csrf) }}<input type="hidden" name="step" value="{{ step }}"><input type="hidden" name="back" value="/office/orders/deliver">
+<span class="main"><b><a href="/office/orders/{{ stop.id }}">{{ stop.company }}</a></b><span>{{ stop.location }}, {{ stop.address }}</span>{% if stop.delivery_note %}<span>{{ stop.delivery_note }}</span>{% endif %}{% if stop.note %}<span>Note: {{ stop.note }}</span>{% endif %}
+<span>{{ stop.cases }} case{{ '' if stop.cases == 1 else 's' }}</span></span>
+{% set done = stop.packed_at if step == 'packed' else stop.delivered_at %}
+<button class="mark" name="done" value="{{ '0' if done else '1' }}" aria-pressed="{{ 'true' if done else 'false' }}" aria-label="{{ words }} {{ stop.company }}"><span class="tick {{ 'on' if done }}">{% if done %}{{ m.icon('tick') }}{% endif %}</span>{{ words }}</button></form>
+{% endmacro %}
+{% block content %}{{ nav(view, m) }}{{ day_pick(days, day, '/office/orders/deliver') }}
+<h2 class="t2">{{ day | day }}</h2>
+{% if stops %}
+{% if stops | selectattr('packed_at', 'none') | list %}<h3 class="t2 sec">Pack</h3><div class="grp">{% for stop in stops if not stop.packed_at %}{{ stop_row(stop, 'packed', 'Packed') }}{% endfor %}</div>{% endif %}
+{% for method, title in [('hand', 'Deliver'), ('ship', 'Ship')] %}{% set these = stops | selectattr('method', 'equalto', method) | selectattr('packed_at') | list %}{% if these %}<h3 class="t2 sec">{{ title }}</h3><div class="grp">{% for stop in these %}{{ stop_row(stop, 'delivered', 'Delivered' if method == 'hand' else 'Shipped') }}{% endfor %}</div>{% endif %}{% endfor %}
+<div class="stack">{% if map_link %}<a class="btn go wide" href="{{ map_link }}" rel="noreferrer">{{ m.icon('pin') }}Open the route in Maps</a>{% if left > 10 %}<p class="sub sm">Maps takes 10 stops at a time. Tick stops off and open it again for the rest.</p>{% endif %}{% endif %}
+<a class="btn wide" href="/office/orders/slips?day={{ day }}">Print packing slips</a></div>
+{% else %}<p class="sub">No approved orders for this day.</p>{% endif %}{% endblock %}

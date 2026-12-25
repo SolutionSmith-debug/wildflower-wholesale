@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block manifest %}office{% endblock %}
+{% block body %}office{% endblock %}
+{% block shell %}
+<main id="main">{% if flash %}<p class="note ok" role="status">{{ flash }}</p>{% endif %}{% if problem %}<p class="note late" role="alert">{{ problem }}</p>{% endif %}{% block content %}{% endblock %}</main>
+<nav class="tabs" aria-label="Main">
+<a href="/office" {% if tab == 'today' %}class="on" aria-current="page"{% endif %}>{{ m.petals('all', 26) }}Today</a>
+<a href="/office/orders" {% if tab == 'orders' %}class="on" aria-current="page"{% endif %}>{{ m.icon('orders') }}Orders</a>
+{% if can(actor, 'see_money') %}<a href="/office/money" {% if tab == 'money' %}class="on" aria-current="page"{% endif %}>{{ m.icon('money') }}Money</a>{% endif %}
+<a href="/office/stores" {% if tab == 'stores' %}class="on" aria-current="page"{% endif %}>{{ m.icon('stores') }}Stores</a>
+</nav>
+{% endblock %}

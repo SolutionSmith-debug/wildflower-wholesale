@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>{{ subject }}</title></head>
+<body style="margin:0;background:#f4f2f6;color:#1e1822;font:400 16px/1.5 Figtree,-apple-system,'Segoe UI',Arial,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border-radius:18px">
+<tr><td style="padding:26px 24px 6px;text-align:center">
+<p style="margin:0 0 14px;color:#8d3192;font-weight:700;font-size:18px">{{ business.business_name }}</p>
+<h1 style="margin:0;color:#6f2374;font-size:22px;line-height:1.25">{{ heading }}</h1>
+{% if amount %}<p style="margin:10px 0 0;font-size:34px;line-height:1.1;font-weight:700">{{ amount }}</p>{% endif %}
+{% for word in words %}<p style="margin:10px 0 0;color:#665f6c">{{ word }}</p>{% endfor %}
+</td></tr>
+{% if button %}<tr><td style="padding:14px 24px 4px">
+<a href="{{ button[1] }}" style="display:block;background:#8d3192;color:#ffffff;text-decoration:none;text-align:center;font-weight:600;padding:15px;border-radius:14px">{{ button[0] }}</a>
+</td></tr>{% endif %}
+{% if rows %}<tr><td style="padding:16px 24px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+{% for label, value in rows %}<tr><td style="padding:9px 0;border-top:1px solid #e7e2eb">{{ label }}</td>
+<td align="right" style="padding:9px 0;border-top:1px solid #e7e2eb;font-weight:600">{{ value }}</td></tr>{% endfor %}
+</table></td></tr>{% endif %}
+<tr><td style="padding:8px 24px 24px;text-align:center;color:#665f6c;font-size:14px">
+{% for word in closing %}<p style="margin:8px 0 0">{{ word }}</p>{% endfor %}
+</td></tr></table>
+<p style="margin:16px 0 0;color:#665f6c;font-size:13px">{{ business.tagline }} {{ business.phone }}</p>
+</td></tr></table></body></html>

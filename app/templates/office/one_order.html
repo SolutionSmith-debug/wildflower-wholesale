@@ -1,0 +1,22 @@
+{% extends 'office/base.html' %}
+{% block title %}Order {{ order.id }}{% endblock %}
+{% block content %}{{ m.back('/office/orders', 'Orders') }}{% set at = '/office/orders/' ~ order.id %}
+<div class="hd">{{ m.petals(steps, 62) }}<div><h1 class="t1">{{ order.company }}</h1><p class="sub">{{ order.deliver_on | day }} {{ m.order_chip(order) }}</p></div></div>
+{% if order.wait_reason %}<p class="note wait">{{ m.icon('note') }}{{ order.wait_reason }}</p>{% endif %}
+{% if order.problem %}<p class="note late">{{ order.problem }}</p>{% endif %}
+{{ m.order_lines(lines, total, order.shipping_cents) }}
+<div class="grp gap"><div class="row"><span class="main"><b>{{ order.location }}</b><span>{{ order.address }}</span>{% if order.delivery_note %}<span>{{ order.delivery_note }}</span>{% endif %}</span><span class="chip off">{{ 'Ships' if order.method == 'ship' else 'Hand delivered' }}</span></div>
+<div class="row"><span class="main"><b>{{ ounces | lb }} to bake</b><span>Order {{ order.id }}, from {{ order.placed_by }} on {{ order.created_at | when }}</span></span></div>
+{% if order.po_number %}<div class="row"><span class="main">PO {{ order.po_number }}</span></div>{% endif %}
+{% if order.note %}<div class="row"><span class="main"><b>Note</b><span>{{ order.note }}</span></span></div>{% endif %}
+{% if order.invoice_id and can(actor, 'see_money') %}<a class="row" href="/office/money/{{ order.invoice_id }}"><span class="main"><b>Invoice {{ order.number or 'on its way to QuickBooks' }}</b><span>{% if order.bill_status == 'open' %}{{ order.balance_cents | money }} due {{ order.due_on | md }}{% elif order.bill_status == 'paid' %}Paid{% elif order.bill_status == 'void' %}Voided{% endif %}</span></span>{{ m.icon('next') }}</a>{% endif %}</div>
+<div class="stack">
+{% if order.status == 'submitted' %}{% if can(actor, 'approve') %}{{ m.press(at ~ '/approve', 'Approve, ' ~ (total | short), csrf, 'go wide', {'seen': seen}) }}{% else %}<p class="note wait">Only the owner can approve this.</p>{% endif %}
+<a class="btn wide" href="{{ at }}/change">Change it</a>{% if can(actor, 'approve') %}{{ m.sure('Decline', 'The store isn’t emailed. Let them know why yourself.', at ~ '/decline', 'Yes, decline it', csrf) }}{% endif %}
+{% elif order.status == 'draft' %}{{ m.press(at ~ '/accept', 'Make it an order', csrf, 'go wide') }}<a class="btn wide" href="{{ at }}/change">Change it</a>{% if can(actor, 'approve') %}{{ m.sure('Throw it away', 'The draft goes away. Nothing was sent.', at ~ '/decline', 'Yes, throw it away', csrf) }}{% endif %}
+{% elif order.status == 'approved' %}
+{% if not order.packed_at %}{{ m.press(at ~ '/mark', 'Mark packed', csrf, 'go wide', {'step': 'packed', 'done': '1'}) }}
+{% elif not order.delivered_at %}{{ m.press(at ~ '/mark', 'Mark delivered' if order.method == 'hand' else 'Mark shipped', csrf, 'go wide', {'step': 'delivered', 'done': '1'}) }}{{ m.press(at ~ '/mark', 'Undo packed', csrf, 'plain wide', {'step': 'packed', 'done': '0'}) }}
+{% else %}{{ m.press(at ~ '/mark', 'Undo delivered', csrf, 'plain wide', {'step': 'delivered', 'done': '0'}) }}{% endif %}
+{% if can(actor, 'approve') and order.bill_status != 'paid' %}{{ m.sure('Cancel this order', 'This voids the invoice in QuickBooks. To fix a mistake, cancel this order and enter it again.', at ~ '/cancel', 'Yes, cancel and void', csrf) }}{% endif %}{% endif %}</div>
+<h2 class="t2 sec">What happened</h2><div class="grp log">{% for item in log %}<div class="row"><span class="main">{{ item.summary }}<span>{{ item.actor }}</span></span><span class="when">{{ item.at | when }}</span></div>{% endfor %}</div>{% endblock %}

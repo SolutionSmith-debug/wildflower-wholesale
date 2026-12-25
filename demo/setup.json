@@ -1,0 +1,22 @@
+{
+  "rules": {"tagline": "A practice copy", "phone": "555-0100", "min_cases": 2, "business_address": "1 Example Street\nSampletown"},
+  "sizes": [
+    {"code": "SMALL", "name": "Small bags", "units": 20, "ounces": 80},
+    {"code": "LARGE", "name": "Large bags", "units": 10, "ounces": 160},
+    {"code": "BULK", "name": "Bulk bags", "units": 1, "ounces": 160}
+  ],
+  "flavors": [
+    {"code": "MAPLE", "name": "Maple Crunch"},
+    {"code": "COCOA", "name": "Cocoa Coconut"},
+    {"code": "BERRY", "name": "Berry Almond"},
+    {"code": "HONEY", "name": "Honey Oat"},
+    {"code": "PEANUT", "name": "Peanut Butter"},
+    {"code": "SPICE", "name": "Harvest Spice", "seasonal": true}
+  ],
+  "not_sold": ["SPICE-BULK"],
+  "price_lists": [
+    {"name": "Shops", "default": true, "prices": {"SMALL": "41.00", "LARGE": "47.00"}},
+    {"name": "Cafés", "prices": {"SMALL": "39.00", "LARGE": "45.00", "BULK": "37.00"}}
+  ],
+  "resources": []
+}

@@ -1,0 +1,13 @@
+{% extends 'store/base.html' %}{% import 'order_fields.html' as f with context %}
+{% block title %}Order again{% endblock %}
+{% block store %}{{ m.back('/store/orders', 'My orders') }}
+<h1 class="t1">Order this again?</h1><p class="sub">From {{ old.created_at | on }}, at today’s prices.</p>
+{% if quote.missing %}<p class="note wait">Not available right now: {{ quote.missing | join(', ') }}.</p>{% endif %}
+{% if quote.lines %}
+<form method="post" action="/store/orders">{{ m.csrf_field(csrf) }}<input type="hidden" name="submit_key" value="{{ typed.submit_key }}"><input type="hidden" name="again" value="{{ old.id }}">
+<div class="grp gap">{% for line in quote.lines %}<div class="row"><input type="hidden" name="p{{ line.offer.product_id }}" value="{{ line.cases }}"><span class="main"><b>{{ line.offer.flavor }}</b><span>{{ line.cases }} × {{ line.offer.size }}{% if then[line.offer.product_id] != line.offer.cents %}. Was {{ then[line.offer.product_id] | short }} a case, now {{ line.offer.cents | short }}{% endif %}</span></span><span class="amt">{{ line.cents | money }}</span></div>{% endfor %}
+<div class="row total"><span class="main"><b>Total</b></span><span class="amt">{{ quote.cents | money }}</span></div></div>
+<h2 class="t2 sec">Delivery</h2>{{ f.delivery(days, locations, typed) }}
+<div class="bar"><button class="btn go wide">Confirm order, {{ quote.cents | short }}</button></div></form>
+{% endif %}
+<p class="foot"><a href="/store">Change what’s in it</a></p>{% endblock %}

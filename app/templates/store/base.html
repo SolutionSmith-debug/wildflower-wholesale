@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block body %}store{% endblock %}
+{% block content %}
+<header class="top">{% if has_logo %}<img class="logo" src="/brand/logo" alt="{{ business.business_name }}">{% else %}<b class="wordmark">{{ business.business_name }}</b>{% endif %}
+<details class="who"><summary>{{ actor.name }}</summary><div class="grp pad"><p class="sub">Questions? {% if business.phone %}Call <a href="tel:{{ business.phone }}">{{ business.phone }}</a>{% else %}Reply to any of our emails{% endif %}.</p>{{ m.press('/store/sign-out', 'Sign out', csrf, 'plain wide') }}</div></details></header>
+{{ m.tabs2([('order','Order','/store'),('orders','My orders','/store/orders'),('resources','Resources','/store/resources')], tab) }}
+{% block store %}{% endblock %}
+{% endblock %}

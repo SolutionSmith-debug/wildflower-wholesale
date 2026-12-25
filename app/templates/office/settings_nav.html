@@ -1,0 +1,2 @@
+{% macro nav(view, m) %}{{ m.back('/office', 'Today') }}<h1 class="t1">Settings</h1>
+<nav class="days" aria-label="Settings">{% for key, words, link in [('autopilot','Autopilot','/office/settings'),('rules','House rules','/office/settings/rules'),('connections','Connected tools','/office/settings/connections'),('team','Team','/office/settings/team'),('activity','Activity','/office/activity')] %}<a class="chip {{ 'ask' if key == view else 'off' }}" {% if key == view %}aria-current="page"{% endif %} href="{{ link }}">{{ words }}</a>{% endfor %}</nav>{% endmacro %}

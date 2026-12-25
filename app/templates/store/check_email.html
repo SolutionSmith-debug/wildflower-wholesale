@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Check your email{% endblock %}{% block body %}door{% endblock %}
+{% block content %}<div class="card">{{ m.petals('all', 72) }}<h1 class="t1">Check your email</h1>
+<p class="sub">If that address has an account, a sign-in link is on its way. It works once, for 15 minutes.</p>
+<p class="sub">Nothing after a few minutes? Look in your junk folder{% if business.phone %}, or call {{ business.phone }}{% endif %}.</p>
+<a class="btn wide" href="/store/sign-in">Try another address</a></div>{% endblock %}

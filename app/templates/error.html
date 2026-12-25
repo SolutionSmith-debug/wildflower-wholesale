@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block body %}door{% endblock %}
+{% block content %}<div class="card">{{ m.petals([], 64) }}<h1 class="t1">{{ title }}</h1><p class="sub">{{ words }}</p><a class="btn wide" href="/">Go to the start</a></div>{% endblock %}

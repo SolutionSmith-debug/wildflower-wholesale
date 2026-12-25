@@ -1,0 +1,18 @@
+{% extends 'office/base.html' %}{% from 'office/settings_nav.html' import nav %}
+{% block title %}Connected tools{% endblock %}
+{% macro tool(badge, name, words, chip, kind) %}<div class="row"><span class="tile2 {{ 'on' if kind == 'auto' }}">{{ badge }}</span><span class="main"><b>{{ name }}</b><span>{{ words }}</span></span><span class="chip {{ kind }}">{{ chip }}</span></div>{% endmacro %}
+{% block content %}{{ nav(view, m) }}{% set linked = books and books.access_token %}
+{% if troubled %}<div class="note late"><span>{{ troubled | length }} thing{{ '' if troubled | length == 1 else 's' }} didn’t go through. Nothing is lost.{% for error in troubled | map(attribute='error') | unique %}<br>{{ error }}{% endfor %}</span></div><div class="stack">{{ m.press('/office/jobs/retry', 'Try again now', csrf, 'go wide') }}</div>{% endif %}
+<div class="grp gap">
+{% if config.qbo_env == 'off' %}{{ tool('QB', 'QuickBooks', 'Practice books. Nothing real is created.' if demo else 'The server needs its Intuit keys first.', 'Practice' if demo else 'Not set up', 'wait') }}
+{% elif not linked %}{{ tool('QB', 'QuickBooks', 'Invoices, payments and customers', 'Not connected', 'wait') }}
+{% elif not books.confirmed %}{{ tool('QB', 'QuickBooks', 'Check this is the right company: ' ~ books.company_name, 'Check', 'wait') }}
+{% elif books.error %}{{ tool('QB', 'QuickBooks', books.error, 'Reconnect', 'late') }}
+{% else %}{{ tool('QB', 'QuickBooks', books.company_name ~ (', sandbox' if books.env == 'sandbox' else ''), 'Connected', 'auto') }}{% endif %}
+{{ tool('Em', 'Email', 'From ' ~ business.mail_from if config.mail_mode == 'graph' else 'Saved on the server. Nobody receives anything.', 'Microsoft 365' if config.mail_mode == 'graph' else 'Not sending', 'auto' if config.mail_mode == 'graph' else 'wait') }}
+{{ tool('Ma', 'Maps', 'Opens the delivery route', 'On', 'auto') }}
+{{ tool('AI', 'AI assistant', 'Looks things up and writes drafts. Never sends.', 'On' if business.assistant_enabled else 'Off', 'auto' if business.assistant_enabled else 'off') }}</div>
+<div class="stack">
+{% if config.qbo_env != 'off' %}{% if linked and not books.confirmed %}{{ m.press('/office/quickbooks/confirm', 'Yes, ' ~ books.company_name ~ ' is right', csrf, 'go wide') }}{% endif %}{% if not linked or books.error %}<a class="btn go wide" href="/office/quickbooks/connect">Connect QuickBooks</a>{% endif %}{% if linked %}{{ m.sure('Disconnect QuickBooks', 'Invoices wait here until you connect again.', '/office/quickbooks/disconnect', 'Yes, disconnect', csrf) }}{% endif %}{% endif %}
+{{ m.press('/office/settings/assistant', 'Turn the assistant off' if business.assistant_enabled else 'Turn the assistant on', csrf, 'wide', {'on': '0' if business.assistant_enabled else '1'}) }}</div>
+{% if business.assistant_enabled %}<p class="foot">In Claude, add a custom connector with this address, then allow it here:<br><b class="wraps">{{ config.base_url }}/assistant/mcp</b></p>{% endif %}{% endblock %}
